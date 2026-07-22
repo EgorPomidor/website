@@ -108,22 +108,28 @@
     position:relative;
     border-radius:14px;
     padding:2px;
-    background:conic-gradient(from var(--angle, 0deg),
-      var(--iris-cyan), var(--iris-magenta), var(--iris-gold), var(--iris-cyan));
-    animation:spin 8s linear infinite;
+    overflow:hidden;
+    isolation:isolate;
+    background:var(--ink);
   }
 
-  @property --angle{
-    syntax:'<angle>';
-    initial-value:0deg;
-    inherits:false;
+  .cover-frame::before{
+    content:"";
+    position:absolute;
+    inset:-60%;
+    background:conic-gradient(from 0deg,
+      var(--iris-cyan), var(--iris-magenta), var(--iris-gold), var(--iris-cyan));
+    animation:spin 6s linear infinite;
+    z-index:0;
   }
 
   @keyframes spin{
-    to{ --angle:360deg; }
+    to{ transform:rotate(360deg); }
   }
 
   .cover-inner{
+    position:relative;
+    z-index:1;
     background:var(--ink);
     border-radius:12px;
     overflow:hidden;
@@ -260,7 +266,7 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .cover-frame{ animation:none; background:linear-gradient(120deg, var(--iris-cyan), var(--iris-magenta), var(--iris-gold)); }
+    .cover-frame::before{ animation:none; }
   }
 </style>
 </head>
