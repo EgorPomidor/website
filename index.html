@@ -2,93 +2,319 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Parfenov Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egor Parfenov — Unity VFX Artist &amp; Shader Developer</title>
+<meta name="description" content="Egor Parfenov. Unity VFX artist and shader developer.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-body{
-    font-family: Arial, sans-serif;
-    max-width:900px;
-    margin:auto;
-    padding:40px;
-    background:#111;
-    color:white;
-}
+  :root{
+    --ink:#0b0b0d;
+    --ink-raised:#141417;
+    --paper:#ececef;
+    --graphite:#84848d;
+    --hairline:#232327;
 
-a{
-    color:#4FC3F7;
-}
+    --iris-cyan:#6ee7f9;
+    --iris-magenta:#f472b6;
+    --iris-gold:#fbbf66;
 
-img{
-    width:100%;
-    border-radius:10px;
-}
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
 
-.card{
-    background:#222;
-    padding:20px;
+  *{ box-sizing:border-box; }
+
+  html{ background:var(--ink); }
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--iris-magenta); color:var(--ink); }
+
+  a:focus-visible,
+  .cover-frame:focus-visible{
+    outline:2px solid var(--iris-cyan);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:72px 24px 56px;
+  }
+
+  /* ---------- Header ---------- */
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    margin-bottom:56px;
+  }
+
+  .name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(28px, 5vw, 36px);
+    letter-spacing:-0.01em;
+    margin:0 0 6px;
+  }
+
+  .role{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--graphite);
+    letter-spacing:0.02em;
+  }
+
+  .status{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--graphite);
+    text-align:right;
+    white-space:nowrap;
+    padding-top:6px;
+  }
+
+  .status .dot{
+    display:inline-block;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--iris-cyan);
+    margin-right:6px;
+    box-shadow:0 0 8px var(--iris-cyan);
+  }
+
+  /* ---------- Cover / signature element ---------- */
+
+  .cover-frame{
+    position:relative;
+    border-radius:14px;
+    padding:2px;
+    background:conic-gradient(from var(--angle, 0deg),
+      var(--iris-cyan), var(--iris-magenta), var(--iris-gold), var(--iris-cyan));
+    animation:spin 8s linear infinite;
+  }
+
+  @property --angle{
+    syntax:'<angle>';
+    initial-value:0deg;
+    inherits:false;
+  }
+
+  @keyframes spin{
+    to{ --angle:360deg; }
+  }
+
+  .cover-inner{
+    background:var(--ink);
     border-radius:12px;
-    margin-top:30px;
-}
-</style>
+    overflow:hidden;
+  }
 
+  .cover-inner img{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+    object-fit:cover;
+  }
+
+  .work-caption{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    margin-top:16px;
+    flex-wrap:wrap;
+  }
+
+  .work-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:17px;
+  }
+
+  .work-meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--graphite);
+  }
+
+  .demo-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:6px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--iris-cyan);
+    border-bottom:1px solid transparent;
+    transition:border-color .15s ease, opacity .15s ease;
+  }
+
+  .demo-link:hover{
+    border-color:var(--iris-cyan);
+  }
+
+  /* ---------- About ---------- */
+
+  .about{
+    margin:56px 0;
+    padding-top:32px;
+    border-top:1px solid var(--hairline);
+    font-size:15px;
+    color:#c7c7cd;
+    max-width:52ch;
+  }
+
+  /* ---------- Connect ---------- */
+
+  .connect-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--graphite);
+    margin-bottom:4px;
+  }
+
+  .links{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-top:1px solid var(--hairline);
+  }
+
+  .links li{
+    border-bottom:1px solid var(--hairline);
+  }
+
+  .links a{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 4px;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:16px;
+    transition:padding-left .15s ease, color .15s ease;
+  }
+
+  .links a:hover,
+  .links a:focus-visible{
+    padding-left:10px;
+    color:var(--iris-cyan);
+  }
+
+  .links .handle{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--graphite);
+  }
+
+  .links a:hover .handle{
+    color:inherit;
+    opacity:0.7;
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer{
+    margin-top:56px;
+    padding-top:24px;
+    border-top:1px solid var(--hairline);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--graphite);
+  }
+
+  footer a{ color:var(--graphite); }
+  footer a:hover{ color:var(--iris-cyan); }
+
+  @media (max-width:480px){
+    .wrap{ padding:48px 18px 40px; }
+    header{ flex-direction:column; gap:6px; }
+    .status{ text-align:left; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cover-frame{ animation:none; background:linear-gradient(120deg, var(--iris-cyan), var(--iris-magenta), var(--iris-gold)); }
+  }
+</style>
 </head>
 
 <body>
 
-<h1>Parfenov Egor</h1>
+<div class="wrap">
 
-<p>
-Unity VFX Artist & Shader Developer
-</p>
+  <header>
+    <div>
+      <h1 class="name">Egor Parfenov</h1>
+      <div class="role">Unity VFX Artist / Shader Developer</div>
+    </div>
+    <div class="status"><span class="dot"></span>Open to work</div>
+  </header>
 
-<hr>
+  <section>
+    <a class="cover-frame" href="https://youtu.be/J_fLnMulaug" aria-label="Watch Prismatic Card Shader demo video">
+      <div class="cover-inner">
+        <img src="assets/prismatic-cover.jpg" alt="Prismatic Card Shader preview">
+      </div>
+    </a>
 
-<h2>Assets</h2>
+    <div class="work-caption">
+      <span class="work-title">Prismatic Card Shader</span>
+      <span class="work-meta">URP &amp; HDRP</span>
+    </div>
 
-<div class="card">
+    <a class="demo-link" href="https://youtu.be/J_fLnMulaug">Watch the demo ↗</a>
+  </section>
 
-<h3>Prismatic Card Shader</h3>
+  <p class="about">
+    I build shaders, VFX and tooling for Unity developers — inspired by
+    the kind of card effects that make Balatro impossible to put down.
+  </p>
 
-<p>
-A shader inspired by Balatro's card effects.
-Supports URP and HDRP.
-</p>
+  <section>
+    <div class="connect-label">Connect</div>
+    <ul class="links">
+      <li><a href="https://www.artstation.com/peacefulwarrior">ArtStation <span class="handle">peacefulwarrior</span></a></li>
+      <li><a href="https://linkedin.com/in/egor-parfenov-598b30244">LinkedIn <span class="handle">egor-parfenov</span></a></li>
+      <li><a href="https://t.me/nogoruchka">Telegram <span class="handle">@nogoruchka</span></a></li>
+      <li><a href="https://assetstore.unity.com/publishers/152694">Unity Asset Store <span class="handle">publisher 152694</span></a></li>
+      <li><a href="https://www.youtube.com/@EgorParfenovVFX">YouTube <span class="handle">@EgorParfenovVFX</span></a></li>
+      <li><a href="https://x.com/ParfenovEgor">X <span class="handle">@ParfenovEgor</span></a></li>
+      <li><a href="mailto:egorsdalekihgor@gmail.com">Email <span class="handle">egorsdalekihgor@gmail.com</span></a></li>
+    </ul>
+  </section>
 
-<img src="https://placehold.co/900x500">
-
-<p>
-
-<a href="https://youtu.be/J_fLnMulaug">Demo Video</a>
-
-</p>
+  <footer>
+    <span>© 2026 Egor Parfenov</span>
+    <span>Built for Unity</span>
+  </footer>
 
 </div>
-
-<hr>
-
-<h2>About</h2>
-
-<p>
-
-I create shaders, VFX and tools for Unity developers.
-
-</p>
-
-<hr>
-
-<h2>Contact</h2>
-
-<p>
-
-Email:
-
-<a href="mailto:egorsdalekihgor@gmail.com">
-
-egorsdalekihgor@gmail.com
-
-</a>
-
-</p>
 
 </body>
 </html>
